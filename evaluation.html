@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanix - Evaluation</title>
+  <style>
+    /* ============================================
+       AMANIX - EVALUATION PAGE STYLES
+       ============================================ */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000000;
+      color: #e7e9ea;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #2f2f2f;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .header-title span { color: #7c3aed; }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: #71767b;
+      margin-top: 2px;
+    }
+
+    .back-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid #2f2f2f;
+      background: #1a1a1a;
+      color: #e7e9ea;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover { background: #2a2a2a; }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 24px;
+      background: #0a0a0a;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: #71767b;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: #7c3aed;
+      color: white;
+    }
+
+    /* ===== SECTIONS ===== */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      color: #71767b;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* ===== QUESTION CARD ===== */
+    .question {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #2f2f2f;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 14px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .question-number {
+      color: #7c3aed;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    /* ===== LIKERT SCALE (SUS) ===== */
+    .likert {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .likert-option {
+      flex: 1;
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 10px;
+      border: 2px solid #2f2f2f;
+      background: transparent;
+      color: #e7e9ea;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: inherit;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .likert-option:hover {
+      border-color: #4f4f4f;
+    }
+
+    .likert-option.selected {
+      border-color: #7c3aed;
+      background: rgba(124, 58, 237, 0.15);
+      color: #ffffff;
+    }
+
+    .likert-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #71767b;
+      margin-bottom: 10px;
+    }
+
+    /* ===== MULTIPLE CHOICE (Quiz) ===== */
+    .choice {
+      display: block;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px solid #2f2f2f;
+      background: transparent;
+      color: #e7e9ea;
+      cursor: pointer;
+      font-size: 13px;
+      margin-bottom: 8px;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .choice:hover {
+      border-color: #4f4f4f;
+    }
+
+    .choice.selected {
+      border-color: #7c3aed;
+      background: rgba(124, 58, 237, 0.15);
+      color: #ffffff;
+    }
+
+    .choice.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.15);
+      color: #ffffff;
+    }
+
+    .choice.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.15);
+      color: #ffffff;
+    }
+
+    /* ===== SUBMIT BUTTON ===== */
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      background: #7c3aed;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+      margin-top: 20px;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover { background: #6d28d9; }
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ===== RESULT BOX ===== */
+    .result {
+      display: none;
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 24px;
+      border: 2px solid #7c3aed;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .result.show { display: block; }
+
+    .result-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .result-value {
+      font-size: 48px;
+      font-weight: bold;
+      color: #7c3aed;
+      margin-bottom: 8px;
+    }
+
+    .result-desc {
+      font-size: 13px;
+      color: #71767b;
+      line-height: 1.5;
+    }
+
+    .result-grade {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .grade-a { background: #10b981; color: #000; }
+    .grade-b { background: #3b82f6; color: #fff; }
+    .grade-c { background: #f59e0b; color: #000; }
+    .grade-d { background: #ef4444; color: #fff; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      color: #4f4f4f;
+      font-size: 12px;
+      padding: 32px 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .likert { flex-direction: column; }
+      .likert-option { padding: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="header-left">
+      <img src="amanix_logo.png" alt="Amanix" class="header-logo" />
+      <div>
+        <div class="header-title">Amanix <span>Evaluation</span></div>
+        <div class="header-subtitle">Help us improve by completing these evaluations</div>
+      </div>
+    </div>
+    <a href="dashboard.html" class="back-btn">← Back to Dashboard</a>
+  </div>
+
+  <!-- ===== TABS ===== -->
+  <div class="tabs">
+    <button class="tab active" id="susTab">😊 SUS Questionnaire</button>
+    <button class="tab" id="quizTab">📚 Privacy Quiz</button>
+  </div>
+
+  <!-- ============================================
+       SUS QUESTIONNAIRE SECTION
+       ============================================ -->
+  <div class="section active" id="susSection">
+
+    <div class="section-title">System Usability Scale (SUS)</div>
+    <div class="section-desc">
+      Please rate how much you agree with each statement about your experience with Amanix.
+      <br />
+      <strong>1 = Strongly Disagree, 5 = Strongly Agree</strong>
+    </div>
+
+    <div id="susQuestions">
+      <!-- Questions generated by JavaScript -->
+    </div>
+
+    <button class="submit-btn" id="susSubmitBtn">Submit SUS Response</button>
+
+    <div class="result" id="susResult">
+      <div class="result-title">Your SUS Score</div>
+      <div class="result-value" id="susScoreValue">—</div>
+      <div class="result-desc" id="susScoreDesc">Calculating...</div>
+      <div id="susGrade"></div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       PRIVACY QUIZ SECTION
+       ============================================ -->
+  <div class="section" id="quizSection">
+
+    <div class="section-title">Privacy Awareness Quiz</div>
+    <div class="section-desc">
+      Answer these 8 questions about online privacy. This measures how much you have learned from using Amanix.
+    </div>
+
+    <div id="quizQuestions">
+      <!-- Questions generated by JavaScript -->
+    </div>
+
+    <button class="submit-btn" id="quizSubmitBtn">Submit Quiz</button>
+
+    <div class="result" id="quizResult">
+      <div class="result-title">Your Quiz Score</div>
+      <div class="result-value" id="quizScoreValue">—</div>
+      <div class="result-desc" id="quizScoreDesc">Calculating...</div>
+      <div id="quizGrade"></div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <div class="footer">
+    Amanix Evaluation &bull; Project 17038D &bull; IIUM
+  </div>
+
+</div>
+
+<script src="evaluation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+/* ============================================
+   AMANIX - Responsive popup styles
+   Used by content_test.js (popup, "why" modal, reward toast)
+   Everything is centred in the viewport and sized with
+   min()/clamp()/vw so it fits any screen without zooming.
+   ============================================ */
+
+@keyframes amxPopIn {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(0.98); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes amxSlideIn {
+  from { opacity: 0; margin-top: -6px; }
+  to   { opacity: 1; margin-top: 0; }
+}
+@keyframes amxFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes amxToastIn {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Dim layer behind the popup. It does not block clicks, so the post can still be edited. */
+.amx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999998;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  animation: amxFadeIn 0.2s ease;
+}
+
+.amx-popup, .amx-popup *,
+.amx-modal, .amx-modal *,
+.amx-toast, .amx-toast * {
+  box-sizing: border-box;
+}
+
+/* ===== Main popup: centred, never taller/wider than the screen ===== */
+.amx-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 1000000;
+  padding: clamp(14px, 3vw, 22px);
+  background: #111827;
+  color: #f3f4f6;
+  border: 2px solid #059669;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 10px 10px -5px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  animation: amxPopIn 0.2s ease;
+}
+.amx-popup.amanix-medium { border-color: #d97706; }
+
+/* Anchored: sits directly under (or above) the text box, positioned by content_test.js */
+.amx-popup.amx-anchored {
+  top: auto;
+  left: auto;
+  transform: none;
+  animation: amxSlideIn 0.18s ease;
+}
+.amx-popup.amanix-high   { border-color: #dc2626; }
+
+/* ===== Header: badge + score, centred, wraps on narrow screens ===== */
+.amx-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+.amx-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+}
+.risk-green  { background: #10b981; color: #052e1f; }
+.risk-orange { background: #f59e0b; color: #2b1a00; }
+.risk-red    { background: #ef4444; color: #ffffff; }
+.amx-score { font-size: 12px; color: #9ca3af; }
+.amx-score strong { color: #f3f4f6; }
+
+/* Score as a visual bar (not just a number) */
+.amx-meter {
+  height: 6px;
+  margin: 0 auto 12px;
+  background: #1f2937;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.amx-meter-fill { height: 100%; border-radius: 999px; background: #10b981; }
+.amanix-medium .amx-meter-fill { background: #f59e0b; }
+.amanix-high   .amx-meter-fill { background: #ef4444; }
+
+/* ===== Sticker + quote: stacked and centred ===== */
+.amx-sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: rgba(31, 41, 55, 0.6);
+  border-radius: 12px;
+}
+.amx-sticker img {
+  width: clamp(72px, 22vw, 110px);
+  height: clamp(72px, 22vw, 110px);
+  object-fit: cover;
+  border-radius: 12px;
+}
+.amx-quote {
+  font-size: 13px;
+  font-style: italic;
+  color: #f3f4f6;
+  overflow-wrap: anywhere;
+}
+
+.amx-detected {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fca5a5;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Text boxes ===== */
+.amx-box {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.amx-box-red  { background: rgba(220, 38, 38, 0.15); border-color: rgba(220, 38, 38, 0.5); color: #fecaca; }
+.amx-box-blue { background: rgba(30, 58, 138, 0.3);  border-color: rgba(37, 99, 235, 0.6); color: #bfdbfe; }
+.amx-box-grey { background: rgba(55, 65, 81, 0.35);  border-color: #374151; color: #e5e7eb; }
+.amx-box-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #9ca3af; }
+.amx-preview-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ===== Buttons: centred, wrap, full width on small screens ===== */
+.amx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 8px;
+  margin: 8px 0 6px;
+  padding: 8px 0 6px;
+  /* stays visible at the bottom if the popup ever has to scroll on a very short screen */
+  position: sticky;
+  bottom: -2px;
+  background: #111827;
+  z-index: 1;
+}
+.amx-btn {
+  flex: 1 1 150px;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  cursor: pointer;
+  transition: filter 0.15s, background 0.15s;
+}
+.amx-btn:hover:not(:disabled) { filter: brightness(1.12); }
+.amx-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.amx-btn-primary   { background: #7c3aed; color: #ffffff; }
+.amanix-high .amx-btn-primary { background: #dc2626; }
+.amx-btn-secondary { background: #1f2937; color: #d1d5db; border-color: #374151; }
+.amx-btn-wait      { background: #374151; color: #9ca3af; }
+.amx-btn-danger    { background: #dc2626; color: #ffffff; width: 100%; flex: 0 0 auto; }
+.amx-link {
+  flex: 1 1 100%;
+  padding: 6px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.amanix-high .amx-link { color: #f87171; }
+
+.amx-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  padding-top: 10px;
+  border-top: 1px solid #1f2937;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* ===== "Why is this risky?" modal ===== */
+.amx-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.85);
+  animation: amxFadeIn 0.2s ease;
+}
+.amx-modal-card {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: clamp(16px, 4vw, 26px);
+  background: #111827;
+  color: #f3f4f6;
+  border: 1px solid #374151;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  text-align: center;
+}
+.amx-modal-card h3 {
+  margin: 0 0 12px;
+  font-size: clamp(16px, 4.5vw, 19px);
+  line-height: 1.3;
+  color: #ef4444;
+}
+.amx-modal-card p { margin: 0 0 14px; font-size: 13px; color: #9ca3af; overflow-wrap: anywhere; }
+.amx-modal-card p span { color: #fca5a5; }
+
+/* ===== Reward toast (bottom centre) ===== */
+.amx-toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, calc(100vw - 24px));
+  z-index: 1000001;
+  padding: 12px 16px;
+  background: #111827;
+  color: #e7e9ea;
+  border: 1px solid #10b981;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  text-align: center;
+  animation: amxToastIn 0.25s ease;
+}
+.amx-toast-title { margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #10b981; }
+.amx-toast-text  { font-size: 12px; color: #9ca3af; overflow-wrap: anywhere; }
+.amx-toast-text strong { color: #ffffff; }
+.amx-toast-warn { border-color: #f59e0b; }
+.amx-toast-warn .amx-toast-title { color: #f59e0b; }
+
+/* ===== Short screens (laptops 768px tall and below): compact layout, no scrolling ===== */
+@media (max-height: 820px) {
+  .amx-popup { padding: 14px 16px; }
+  .amx-head { margin-bottom: 8px; }
+  .amx-meter { margin-bottom: 8px; }
+  .amx-sticker { gap: 6px; padding: 8px; margin-bottom: 8px; }
+  .amx-sticker img { width: 64px; height: 64px; }
+  .amx-quote { font-size: 12px; }
+  .amx-detected { margin-bottom: 8px; font-size: 13px; }
+  .amx-box { margin-bottom: 8px; padding: 8px 10px; font-size: 12px; }
+  .amx-btn { min-height: 36px; padding: 7px 12px; font-size: 12px; }
+  .amx-foot { padding-top: 8px; font-size: 12px; }
+}
+
+
+.amx-popup { scrollbar-width: thin; scrollbar-color: #4b5563 transparent; }
+
+/* ===== Small screens ===== */
+@media (max-width: 420px) {
+  .amx-btn { flex: 1 1 100%; }
+  .amx-popup { border-radius: 14px; }
+}
+
+/* ===== Accessibility ===== */
+.amx-btn:focus-visible, .amx-link:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .amx-popup, .amx-modal, .amx-toast, .amx-backdrop { animation: none !important; transition: none !important; }
+}
+
+/* ===== X (close/ignore) button: LOW and MEDIUM only. Sticks to the top-right corner even when the
+   popup scrolls ===== */
+.amx-closebar {
+  position: sticky;
+  top: 14px;
+  height: 0;
+  z-index: 3;
+}
+.amx-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #374151;
+  border-radius: 50%;
+  background: #1f2937;
+  color: #e5e7eb;
+  font: 700 20px/1 Arial, sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.amx-close:hover { background: #374151; color: #fff; }
+.amx-close:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+
+/* ===== Typing-lock feedback ===== */
+.amx-lock-hint {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fcd34d;
+  font-size: 12px;
+  font-weight: 600;
+}
+@keyframes amxShake {
+  0%, 100% { margin-left: 0; }
+  20%, 60% { margin-left: -5px; }
+  40%, 80% { margin-left: 5px; }
+}
+.amx-popup.amx-shake { animation: amxShake 0.3s ease; }

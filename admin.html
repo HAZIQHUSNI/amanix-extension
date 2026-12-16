@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amanix - Admin Command Center</title>
+  <style>
+    /* ============================================
+       AMANIX - ADMIN COMMAND CENTER STYLES (PURPLE)
+       ============================================ */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #111115;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(139, 92, 246, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(124, 58, 237, 0.09) 0%, transparent 45%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding: 16px 22px;
+      background: rgba(22, 22, 28, 0.85);
+      border: 1px solid #282834;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #181820;
+      padding: 4px;
+      border: 1px solid #2e2e3d;
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title span {
+      color: #a78bfa;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #8b5cf6;
+      box-shadow: 0 0 8px #8b5cf6;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .header-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .header-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid #2d2d3b;
+      background: #1a1a22;
+      color: #f1f5f9;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .header-btn:hover {
+      background: #252530;
+    }
+
+    .header-btn.primary {
+      background: #7c3aed;
+      border-color: #8b5cf6;
+      color: #ffffff;
+    }
+
+    .header-btn.primary:hover {
+      background: #6d28d9;
+    }
+
+    /* ===== HERO IMPACT BANNER ===== */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(180deg, rgba(24, 24, 32, 0.94) 0%, rgba(17, 17, 21, 0.97) 100%);
+      border: 1px solid #2a2a36;
+      border-top: 1px solid rgba(139, 92, 246, 0.5);
+      border-radius: 20px;
+      padding: 44px 28px;
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 68%;
+      width: 8px;
+      height: 8px;
+      background: #8b5cf6;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #8b5cf6, 0 0 24px #7c3aed;
+    }
+
+    .hero-network-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.22;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .hero-metric-item {
+      padding: 8px 16px;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-metric-item:last-child {
+      border-right: none;
+    }
+
+    .hero-big-number {
+      font-size: 52px;
+      font-weight: 800;
+      color: #8b5cf6;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-caption {
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 400;
+    }
+
+    .hero-sub-caption {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* ===== SECONDARY STATS GRID ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: #16161d;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #262633;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: #a78bfa;
+      margin-top: 4px;
+    }
+
+    /* ===== ANALYTICS PANEL ===== */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .panel-card {
+      background: #16161d;
+      border: 1px solid #262633;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #f8fafc;
+    }
+
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: #232330;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .bar-fill.high { background: #ef4444; }
+    .bar-fill.medium { background: #f59e0b; }
+    .bar-fill.low { background: #10b981; }
+    .bar-fill.purple { background: #8b5cf6; }
+
+    .kpi-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpi-mini-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: #1c1c25;
+      border: 1px solid #282836;
+      font-size: 13px;
+    }
+
+    .kpi-mini-val {
+      font-weight: 700;
+      color: #a78bfa;
+    }
+
+    /* ===== USER TABLE ===== */
+    .table-wrap {
+      background: #16161d;
+      border-radius: 16px;
+      border: 1px solid #262633;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    .user-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .user-table th {
+      text-align: left;
+      padding: 13px 16px;
+      background: #101015;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid #262633;
+    }
+
+    .user-table td {
+      padding: 13px 16px;
+      border-bottom: 1px solid #20202c;
+      color: #e2e8f0;
+    }
+
+    .user-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .user-table tr:hover td {
+      background: rgba(139, 92, 246, 0.06);
+    }
+
+    .user-risk-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .user-risk-badge.high { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .user-risk-badge.medium { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .user-risk-badge.low { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    .status-dot-online {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .status-dot-offline {
+      color: #64748b;
+    }
+
+    /* ===== EVALUATION LOG ===== */
+    .eval-log {
+      background: #16161d;
+      border-radius: 16px;
+      padding: 16px 20px;
+      border: 1px solid #262633;
+    }
+
+    .eval-log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #22222e;
+      font-size: 13px;
+      gap: 12px;
+    }
+
+    .eval-log-item:last-child {
+      border-bottom: none;
+    }
+
+    .eval-log-time {
+      color: #94a3b8;
+      font-size: 12px;
+      min-width: 160px;
+    }
+
+    .eval-log-metric {
+      flex: 1;
+      color: #e2e8f0;
+    }
+
+    .eval-log-value {
+      font-weight: 700;
+      color: #a78bfa;
+      min-width: 85px;
+      text-align: right;
+    }
+
+    /* ===== STATUS BAR ===== */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #16161d;
+      border-radius: 16px;
+      padding: 16px 20px;
+      border: 1px solid #262633;
+      margin-top: 24px;
+    }
+
+    .status-admin {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #7c3aed;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .admin-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .admin-role {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .admin-status {
+      font-size: 12px;
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .status-updated {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .hero-metric-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        padding-bottom: 20px;
+      }
+      .hero-metric-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+      .hero-big-number {
+        font-size: 40px;
+      }
+      .header, .status-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <div class="header">
+    <div class="header-left">
+      <img src="amanix_logo.png" alt="Amanix" class="header-logo" />
+      <div>
+        <div class="header-title">
+          Amanix <span>Admin</span>
+          <span class="live-pill"><span class="live-dot"></span> LIVE TELEMETRY</span>
+        </div>
+        <div class="header-subtitle">Real-time privacy protection &amp; PII redaction impact</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" id="refreshBtn">🔄 Refresh</button>
+      <button class="header-btn primary" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <!-- ===== HERO IMPACT BANNER (CLEAN BIG NUMBERS) ===== -->
+  <div class="hero-banner">
+    <svg class="hero-network-svg" viewBox="0 0 1200 240" preserveAspectRatio="none">
+      <line x1="120" y1="220" x2="360" y2="20" stroke="#94a3b8" stroke-width="1" />
+      <line x1="360" y1="20" x2="460" y2="190" stroke="#94a3b8" stroke-width="1" />
+      <line x1="360" y1="20" x2="880" y2="140" stroke="#94a3b8" stroke-width="1" />
+      <line x1="880" y1="140" x2="1120" y2="30" stroke="#94a3b8" stroke-width="1" />
+      <line x1="880" y1="140" x2="1060" y2="225" stroke="#94a3b8" stroke-width="1" />
+      <circle cx="360" cy="20" r="3.5" fill="#94a3b8" />
+      <circle cx="880" cy="140" r="4.5" fill="#94a3b8" />
+      <circle cx="155" cy="175" r="4" fill="#94a3b8" />
+    </svg>
+
+    <div class="hero-grid">
+      <div class="hero-metric-item">
+        <div class="hero-big-number" id="monthMasks">0</div>
+        <div class="hero-caption">Sensitive posts masked this month</div>
+        <div class="hero-sub-caption" id="monthMasksSub">Protected in current month</div>
+      </div>
+
+      <div class="hero-metric-item">
+        <div class="hero-big-number" id="avgResponse">&lt;160ms</div>
+        <div class="hero-caption">Average PII detection &amp; mask speed</div>
+        <div class="hero-sub-caption">100% client-side local processing</div>
+      </div>
+
+      <div class="hero-metric-item">
+        <div class="hero-big-number" id="monthUsers">0</div>
+        <div class="hero-caption">Active users protected this month</div>
+        <div class="hero-sub-caption" id="monthUsersSub">Based on logged-in user sessions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECONDARY SYSTEM METRICS ===== -->
+  <div class="section-header">
+    <div class="section-title">📊 Detailed System Overview</div>
+    <div class="section-meta" id="currentMonthLabel">Month: —</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">All-Time Posts Saved</div>
+      <div class="stat-value" id="totalMasks">0</div>
+      <div class="stat-sub">Total PII items masked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Registered Users</div>
+      <div class="stat-value" id="totalUsers">0</div>
+      <div class="stat-sub" id="todayUsersSub">0 active today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Risky Posts Intercepted</div>
+      <div class="stat-value" id="totalRisky">0</div>
+      <div class="stat-sub">Flagged before publishing</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Protection Rate</div>
+      <div class="stat-value" id="maskingRate">0%</div>
+      <div class="stat-sub">Masked vs. risky posts</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Average User Streak</div>
+      <div class="stat-value" id="avgStreak">0 days</div>
+      <div class="stat-sub">Consistent safe posting</div>
+    </div>
+  </div>
+
+  <!-- ===== VISUAL ANALYTICS ===== -->
+  <div class="section-header">
+    <div class="section-title">📈 Risk &amp; Intervention Breakdown</div>
+    <div class="section-meta">Live telemetry from chrome.storage.local</div>
+  </div>
+
+  <div class="analytics-grid">
+    <div class="panel-card">
+      <div class="panel-title">User Risk Profile Distribution</div>
+      <div class="bar-row">
+        <div class="bar-header">
+          <span>High Risk Users</span>
+          <span id="highRiskCountText">0 (0%)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill high" id="highRiskBar" style="width: 0%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-header">
+          <span>Medium Risk Users</span>
+          <span id="medRiskCountText">0 (0%)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill medium" id="medRiskBar" style="width: 0%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-header">
+          <span>Low Risk Users</span>
+          <span id="lowRiskCountText">0 (0%)</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill low" id="lowRiskBar" style="width: 0%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-header">
+          <span>Monthly Masking Coverage</span>
+          <span id="monthMaskRateText">0%</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill purple" id="monthMaskRateBar" style="width: 0%;"></div></div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-title">System &amp; Gamification KPIs</div>
+      <div class="kpi-mini-list">
+        <div class="kpi-mini-item">
+          <span>Active Users Today</span>
+          <span class="kpi-mini-val" id="todayUsers">0</span>
+        </div>
+        <div class="kpi-mini-item">
+          <span>Total Reward Points Earned</span>
+          <span class="kpi-mini-val" id="totalPointsAll">0 pts</span>
+        </div>
+        <div class="kpi-mini-item">
+          <span>Privacy-by-Design Architecture</span>
+          <span class="kpi-mini-val">100% Local</span>
+        </div>
+        <div class="kpi-mini-item">
+          <span>Detection Accuracy Benchmark</span>
+          <span class="kpi-mini-val" id="detectionAccuracy">94%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== USER LIST ===== -->
+  <div class="section-header">
+    <div class="section-title">👥 User List (Anonymous)</div>
+    <div class="section-meta">Real-time login &amp; masking records</div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Last Login</th>
+          <th>Saved This Month</th>
+          <th>Risky Posts</th>
+          <th>Total Saved</th>
+          <th>Streak</th>
+          <th>Points</th>
+          <th>Risk Profile</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="userTableBody">
+        <tr>
+          <td colspan="9" style="text-align: center; color: #94a3b8; padding: 24px;">
+            Loading real-time user records...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== EVALUATION LOG ===== -->
+  <div class="section-header">
+    <div class="section-title">📋 Live Activity &amp; Masking Stream</div>
+    <div class="section-meta">Auto-syncs on every login &amp; masked post</div>
+  </div>
+
+  <div class="eval-log" id="evalLog">
+    <div class="eval-log-item">
+      <span class="eval-log-time">—</span>
+      <span class="eval-log-metric">Loading live activity stream...</span>
+      <span class="eval-log-value">—</span>
+    </div>
+  </div>
+
+  <!-- ===== STATUS BAR ===== -->
+  <div class="status-bar">
+    <div class="status-admin">
+      <div class="admin-avatar">⚙️</div>
+      <div>
+        <div class="admin-name" id="adminName">Administrator</div>
+        <div class="admin-role">System Administrator · Local Privacy Mode</div>
+      </div>
+      <div class="admin-status">● Live Sync Active</div>
+    </div>
+    <div class="status-updated">
+      Last updated: <span id="lastUpdated">—</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    Amanix Admin Dashboard &bull; Project 17038D &bull; IIUM
+  </div>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>
